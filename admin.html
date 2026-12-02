@@ -64,6 +64,7 @@ a{color:inherit;text-decoration:none}
 </div></div>
 <div class="shell"><div class="card2">
 <div class="aph"><h2>Espace administrateur</h2></div>
+<p id="gerr" hidden style="color:#b91c1c;font-weight:600"></p>
 <div id="alock" class="alk"><h3>Connexion administrateur</h3><p>Cet espace est réservé au propriétaire du site. Connectez-vous avec votre adresse e-mail et votre mot de passe administrateur.</p>
 <form id="lform"><label class="fld" style="max-width:420px;margin:14px auto;text-align:left">E-mail<input id="adminEmail" class="inp" type="email" autocomplete="username" placeholder="votre@email.com" required></label>
 <label class="fld" style="max-width:420px;margin:14px auto;text-align:left">Mot de passe<input id="adminPassword" class="inp" type="password" autocomplete="current-password" placeholder="Mot de passe" required></label>
@@ -130,12 +131,16 @@ async function saveCfg(p){CFG=Object.assign({},CFG,p);var q=await sb.from('site_
 function rowToReg(r){var d=r.details||{};return {prenom:d.prenom||String(r.full_name||'').split(' ')[0]||'',nom:d.nom||String(r.full_name||'').split(' ').slice(1).join(' '),email:r.email||'',tel:r.phone||'',age:d.age||'',ville:d.ville||'',niveau:d.niveau||'',pack:r.pack||1,news:!!d.news,at:r.created_at?new Date(r.created_at).getTime():Date.now()}}
 async function loadRegs(){var q=await sb.from('registrations').select('*').order('created_at',{ascending:false});if(q.error)throw q.error;
 SG=(q.data||[]).map(function(r){var x=rowToReg(r);return{id:r.id,at:x.at,x:x,label:(x.prenom+' '+x.nom).trim()+' — '+x.email+' · '+x.tel+' · '+(x.age||'?')+' ans · '+x.niveau+' · '+(NM[(+x.pack||1)-1]||'')}});renderRegs()}
-async function loadStatsInbox(){var res=await Promise.all([sb.from('stats').select('*'),sb.from('inbox').select('*').order('created_at',{ascending:false})]);
-if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;
-STT=(res[0].data||[]).map(function(r){var c={};c[r.event_type]=1;return{c:c}});
-INB=(res[1].data||[]).map(function(r){return{id:r.id,n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)}});renderStats();renderInbox()}
+async function loadStats(){var q=await sb.from('stats').select('*');if(q.error)throw q.error;
+STT=(q.data||[]).map(function(r){var c={};c[r.event_type]=1;return{c:c}});renderStats()}
+async function loadInbox(){var q=await sb.from('inbox').select('*').order('created_at',{ascending:false});if(q.error)throw q.error;
+INB=(q.data||[]).map(function(r){return{id:r.id,n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)}});renderInbox()}
+function gerr(part,e){var el=$('gerr'),t=part+' : '+errText(e);el.textContent=(el.textContent?el.textContent+' | ':'')+t;el.hidden=false}
+async function loadStatsInbox(){await Promise.all([loadStats().catch(function(e){gerr('Statistiques',e)}),loadInbox().catch(function(e){gerr('Messages',e)})])}
 async function startAll(){if(started)return;started=true;
-try{await loadCfg();fillForm();await Promise.all([loadRegs(),loadStatsInbox()]);renderOverview()}catch(e){started=false;say('ast','Chargement admin : '+errText(e))}}
+$('gerr').textContent='';$('gerr').hidden=true;
+try{await loadCfg();fillForm();renderOverview()}catch(e){gerr('Configuration',e)}
+await Promise.all([loadRegs().catch(function(e){gerr('Inscriptions',e)}),loadStatsInbox()])}
 /* ---- rendus ---- */
 function renderOverview(){var pc=0,k;for(k in (CFG.prices||{})){if(CFG.prices[k])pc++}$('s3').textContent=pc}
 function renderRegs(){var n=SG.length,w=SG.filter(function(s){return Date.now()-s.at<6048e5}).length;$('s1').textContent=n;$('s2').textContent=w;
@@ -148,7 +153,7 @@ c.appendChild(x);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);t.appendC
 function renderStats(){var v=0,pk=[0,0,0,0,0],i;STT.forEach(function(d){var c=(d||{}).c||{};v+=+c.visit||0;for(i=0;i<5;i++){pk[i]+=+c['p'+(i+1)]||0}});
 $('s4').textContent=v;var mx=Math.max.apply(null,pk.concat([1])),b=$('bars');b.textContent='';
 NM.forEach(function(n,k){var r=document.createElement('div'),l=document.createElement('span'),t=document.createElement('div'),f=document.createElement('i');r.className='br';l.textContent=n+' ('+pk[k]+')';t.className='tr2';f.style.width=(pk[k]/mx*100)+'%';t.appendChild(f);r.appendChild(l);r.appendChild(t);b.appendChild(r)})}
-async function mut(m,del){try{var q=del?await sb.from('inbox').delete().eq('id',m.id):await sb.from('inbox').update({details:{is_read:!m.r}}).eq('id',m.id);if(q.error)throw q.error;await loadStatsInbox()}catch(e){say('ast',errText(e))}}
+async function mut(m,del){try{var q=del?await sb.from('inbox').delete().eq('id',m.id):await sb.from('inbox').update({details:{is_read:!m.r}}).eq('id',m.id);if(q.error)throw q.error;await loadInbox()}catch(e){gerr('Messages',e)}}
 function renderInbox(){var h=$('inb'),u=INB.filter(function(m){return !m.r}).length;h.textContent='';$('s5').textContent=u;$('tmsgb').textContent='Messages'+(u?' ('+u+')':'');
 if(!INB.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent='Aucun message pour le moment.';h.appendChild(p);return}
 INB.forEach(function(m){var c=document.createElement('div'),t=document.createElement('b'),b=document.createElement('p'),a=document.createElement('button'),d=document.createElement('button');
