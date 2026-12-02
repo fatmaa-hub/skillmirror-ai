@@ -177,7 +177,7 @@ nav ul.open{display:flex}
 <nav><ul id="menu">
 <li><a href="#packs">Nos packs</a></li><li><a href="#methode">Comment ça marche</a></li><li><a href="#faq">FAQ</a></li>
 <li><a class="btn pri" href="#rejoindre">Rejoindre</a></li></ul></nav>
-<button id='adm' class='abtn'>Admin</button><button id="theme" aria-label="Changer de thème">🌙</button><button id="burger" aria-label="Menu">☰</button>
+<button id="theme" aria-label="Changer de thème">🌙</button><button id="burger" aria-label="Menu">☰</button>
 </div></header>
 
 <div id='glow'></div><main id="top"><div class="marq" aria-hidden="true"><div>
@@ -250,27 +250,7 @@ nav ul.open{display:flex}
 <section id='contact'><div class='wrap'><div class='head rv'><small>Contact</small><h2>Une question ? Écrivez-nous</h2><p>Nous vous répondrons dès que possible.</p></div><div class='cf rv'><input id='cn' type='text' maxlength='60' placeholder='Votre nom' aria-label='Nom'><input id='ce' type='email' maxlength='120' placeholder='Votre e‑mail' aria-label='E‑mail'><textarea id='cm' maxlength='800' rows='4' placeholder='Votre message' aria-label='Message'></textarea><button class='btn pri' id='csend'>Envoyer</button><div id='cres'></div></div></div></section>
 </main>
 
-<div id='mt' class='mt' hidden><div><h2>Site en maintenance</h2><p id='mtm'></p></div></div><div id='etb' class='etb' hidden><span>Mode édition : cliquez sur un texte pour le modifier</span><button class='btn pri' id='esave'>Enregistrer</button><button class='btn sec' id='ecancel'>Annuler</button></div><div class='ap' id='ap' hidden><div class='apc' role='dialog' aria-label='Espace administrateur'>
-<div class='aph'><h2>Espace administrateur</h2><button id='aclose' aria-label='Fermer'>×</button></div>
-<div id='alock' class='alk'><h3>Connexion administrateur</h3><p>Cet espace est réservé au propriétaire du site. Connectez-vous avec votre adresse e-mail et votre mot de passe administrateur.</p><label class='fld' style='max-width:420px;margin:14px auto;text-align:left'>E-mail<input id='adminEmail' type='email' autocomplete='username' placeholder='votre@email.com' style='display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit'></label><label class='fld' style='max-width:420px;margin:14px auto;text-align:left'>Mot de passe<input id='adminPassword' type='password' autocomplete='current-password' placeholder='Mot de passe' style='display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit'></label><p id='ast'>Connectez-vous pour accéder à l’administration.</p><button class='btn pri' id='adminLogin'>Se connecter</button><button class='btn sec' id='arecheck' style='margin-left:8px'>Vérifier la session</button></div>
-<div id='adash' hidden>
-<div class='atabs' id='atabs'><button class='on' data-t='0'>Aperçu</button><button data-t='1'>Inscriptions</button><button data-t='2'>Bannière et prix</button><button data-t='3'>Apparence</button><button data-t='4'>Textes</button><button data-t='5' id='tmsgb'>Messages</button><button data-t='6'>Réglages</button></div>
-<div class='tp' id='t0'><div class='astats'><div><b id='s1'>0</b><span>inscriptions au total</span></div><div><b id='s2'>0</b><span>inscriptions sur 7 jours</span></div><div><b id='s3'>0</b><span>packs avec un prix affiché</span></div><div><b id='s4'>0</b><span>visites enregistrées</span></div><div><b id='s5'>0</b><span>messages non lus</span></div></div><h3 style='margin:22px 0 10px;font-size:1.05rem'>Intérêt par pack</h3><div id='bars'></div></div>
-<div class='tp' id='t1' hidden><p style='margin-top:0'><button class='btn sec' id='exp'>Exporter en CSV</button><span id='emsg'></span></p><div class='tw'><table><thead><tr><th>Inscrit(e)</th><th>Date</th><th></th></tr></thead><tbody id='sgl'></tbody></table></div></div>
-<div class='tp' id='t2' hidden><label class='fld'>Bannière d’annonce<input type='text' id='cb' maxlength='160' placeholder='Ex : Ouverture de la plateforme bientôt !'></label><label class='fld'><input type='checkbox' id='cbo'> Afficher la bannière en haut du site</label>
-<div class='pg'><label class='fld'>Prix EduPack<input type='text' id='pr1' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix ProjectLab<input type='text' id='pr2' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix CareerBoost<input type='text' id='pr3' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix SoftSkills<input type='text' id='pr4' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix JobConnect<input type='text' id='pr5' maxlength='30' placeholder='à définir'></label></div>
-<button class='btn pri' id='csave'>Enregistrer</button><span id='cmsg'></span></div>
-<div class='tp' id='t3' hidden><div class='pg'><label class='fld'>Couleur principale<input type='color' id='ca' value='#1d4ed8'></label><label class='fld'>Couleur secondaire<input type='color' id='cc' value='#0e8fb0'></label></div>
-<p class='fld' style='margin-bottom:8px'>Sections affichées sur le site</p><div class='pg'><label class='fld'><input type='checkbox' id='h_choisir'> Trouver mon pack</label><label class='fld'><input type='checkbox' id='h_methode'> Comment ça marche</label><label class='fld'><input type='checkbox' id='h_pourquoi'> Pourquoi SkillMirror AI</label><label class='fld'><input type='checkbox' id='h_faq'> FAQ</label></div>
-<button class='btn pri' id='asave'>Enregistrer l’apparence</button> <button class='btn sec' id='acol0'>Couleurs par défaut</button><span id='amsg'></span>
-<p class='fld' style='margin:22px 0 8px'>Photos des packs (remplacent les illustrations)</p><div class='pg' id='imgs'></div></div>
-<div class='tp' id='t4' hidden><p style='margin-top:0;color:var(--muted)'>Cliquez sur « Modifier les textes », puis cliquez directement sur n’importe quel texte du site (titres, descriptions, listes, FAQ, boutons…) pour le réécrire. Enregistrez en bas de l’écran quand vous avez terminé.</p><button class='btn pri' id='estart'>Modifier les textes du site</button> <button class='btn sec' id='ereset'>Rétablir tous les textes d’origine</button><span id='tmsg'></span></div>
-<div class='tp' id='t5' hidden><div id='inb'></div></div>
-<div class='tp' id='t6' hidden><label class='fld'><input type='checkbox' id='mon'> Activer le mode maintenance (les visiteurs voient un message à la place du site)</label><label class='fld'>Message de maintenance<input type='text' id='mmsg' maxlength='300' placeholder='Nous revenons très bientôt.'></label>
-<p class='fld' style='margin:18px 0 8px'>Coordonnées affichées dans le pied de page</p><div class='pg'><label class='fld'>E‑mail<input type='text' id='s_email' maxlength='120'></label><label class='fld'>Téléphone<input type='text' id='s_phone' maxlength='25'></label><label class='fld'>LinkedIn (https://…)<input type='text' id='s_li' maxlength='200'></label><label class='fld'>Facebook (https://…)<input type='text' id='s_fb' maxlength='200'></label><label class='fld'>Instagram (https://…)<input type='text' id='s_ig' maxlength='200'></label></div>
-<button class='btn pri' id='rsave'>Enregistrer les réglages</button><span id='rmsg'></span>
-<p class='fld' style='margin:24px 0 8px'>Sauvegarde</p><button class='btn sec' id='bexp'>Exporter la configuration</button> <label class='btn sec' style='cursor:pointer'>Importer une sauvegarde<input type='file' id='bimp' accept='.json,application/json' hidden></label> <button class='btn sec' id='ball'>Tout réinitialiser</button></div>
-</div></div></div>
+<div id='mt' class='mt' hidden><div><h2>Site en maintenance</h2><p id='mtm'></p></div></div>
 <div id='lgm' class='lgm' hidden><div class='lgc' role='dialog' aria-modal='true' aria-labelledby='lgt'><div class='lgh'><h2 id='lgt'></h2><button id='lgx' aria-label='Fermer'>×</button></div><div id='lgb'></div></div></div><button id='up' aria-label='Haut de page'>↑</button><footer><div class="wrap fgrid">
 <div><b>SkillMirror AI</b><br>Learn, Grow, Connect</div><div class='fl'><a href='#packs'>Packs</a><a href='#choisir'>Trouver mon pack</a><a href='#faq'>FAQ</a><a href='#apropos'>À propos</a><a href='#rejoindre'>Rejoindre</a><a href='#' data-lg='mentions'>Mentions légales</a><a href='#' data-lg='cgu'>Conditions d’utilisation</a><a href='#' data-lg='conf'>Confidentialité</a></div>
 <div>© 2026 SkillMirror AI · Tous droits réservés</div>
@@ -298,117 +278,32 @@ up.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 var lk=document.querySelectorAll('nav ul a[href^="#"]');
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lk.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
-/* admin */
-var DB=null,US=null,CFG={banner:'',bannerOn:false,prices:{}},SG=[],unsubS=null;
+
+/* ---- Configuration du site (lecture publique) ---- */
+var CFG={banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},CON={},NM=['EduPack','ProjectLab','CareerBoost','SoftSkills','JobConnect'],HX=/^#[0-9a-f]{6}$/i,
+SEL='main h2,main .head small,main .head p,main .lead,main .tag,main .card h3,main .card p,main .card li,main .more,main .step h3,main .step p,main .wc h3,main .wc p,main .qa p,main .band p,main .stat span';
 function $(i){return document.getElementById(i)}
-function applyCfg(){var b=$('bn');if(CFG.bannerOn&&CFG.banner){b.textContent=CFG.banner;b.hidden=false}else{b.hidden=true}
-document.querySelectorAll('.pr').forEach(function(x){x.remove()});
-document.querySelectorAll('#packs .card').forEach(function(c,i){var p=(CFG.prices||{})['p'+(i+1)];if(p){var d=document.createElement('div');d.className='pr';d.textContent=p;c.insertBefore(d,c.querySelector('.more'))}});applyExtra()}
-function fillForm(){$('cb').value=CFG.banner||'';$('cbo').checked=!!CFG.bannerOn;for(var i=1;i<=5;i++){$('pr'+i).value=(CFG.prices||{})['p'+i]||''}}
-function renderAdmin(){var n=SG.length,w=SG.filter(function(s){return Date.now()-s.at<6048e5}).length,pc=0,k;
-for(k in (CFG.prices||{})){if(CFG.prices[k])pc++}
-$('s1').textContent=n;$('s2').textContent=w;$('s3').textContent=pc;
-var t=$('sgl');t.textContent='';
-if(!n){var r=document.createElement('tr'),c=document.createElement('td');c.colSpan=3;c.textContent='Aucune inscription pour le moment.';r.appendChild(c);t.appendChild(r);return}
-SG.forEach(function(s){var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td'),x=document.createElement('button');
-a.textContent=s.label||s.email;b.textContent=new Date(s.at).toLocaleString('fr-FR');x.textContent='Supprimer';x.className='del';
-x.onclick=function(){if(confirm('Supprimer cette inscription ?')){DB.doc('registrations/'+s.id).delete().catch(function(){})}};
-c.appendChild(x);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);t.appendChild(tr)})}
-function startAdmin(){if(unsubS||!DB)return;
-unsubS=DB.collection('registrations').onSnapshot(function(q){SG=q.docs.map(function(d){var x=d.data()||{};return{id:d.id,email:String(x.email||''),at:+x.at||0,x:x,label:(String(x.prenom||'')+' '+String(x.nom||'')).trim()+' — '+String(x.email||'')+' · '+String(x.tel||'')+' · '+(x.age||'?')+' ans · '+String(x.niveau||'')+' · '+(NM[(+x.pack||1)-1]||'')}}).sort(function(a,b){return b.at-a.at});renderAdmin()},function(){})}
-function check(){var st=$('ast');
-if(!US){st.textContent='Connexion indisponible : ouvrez le site depuis votre compte claude.ai.';return}
-Promise.resolve(US.canEdit()).then(function(ok){$('alock').hidden=!!ok;$('adash').hidden=!ok;
-if(ok){startAdmin();startAdmin2();fillForm();fillForm2();fillForm3();renderAdmin()}else{st.textContent='Compte détecté, mais sans droits d’administration.'}}).catch(function(){st.textContent='Vérification impossible pour le moment.'})}
-if(window.claude&&claude.use){
-claude.use('db').then(function(d){DB=d;if(!DB)return;ready();
-DB.doc('site/content').onSnapshot(function(s){CON=s.exists?((s.data()||{}).t||{}):{};if(!EDIT)applyTexts()},function(){});DB.doc('site/config').onSnapshot(function(s){if(s.exists){var v=s.data()||{};CFG=Object.assign({banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},v);applyCfg();applyMaint();applySoc()}},function(){})}).catch(function(){});
-claude.use('user').then(function(u){US=u;ready()}).catch(function(){})}
-$('adm').onclick=function(){$('ap').hidden=false;document.body.style.overflow='hidden';check()};
-function closeA(){$('ap').hidden=true;document.body.style.overflow=''}
-$('aclose').onclick=closeA;
-$('ap').addEventListener('click',function(e){if(e.target===$('ap'))closeA()});
-addEventListener('keydown',function(e){if(e.key==='Escape')closeA()});
-$('arecheck').onclick=check;
-document.querySelectorAll('#atabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#atabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');for(var i=0;i<7;i++){$('t'+i).hidden=(i!==+b.dataset.t)}}});
-$('csave').onclick=function(){if(!DB)return;var pr={};for(var i=1;i<=5;i++){pr['p'+i]=$('pr'+i).value.trim().slice(0,30)}
-saveCfg({banner:$('cb').value.trim().slice(0,160),bannerOn:$('cbo').checked,prices:pr}).then(function(){$('cmsg').textContent='Enregistré.'}).catch(function(){$('cmsg').textContent='Échec de l’enregistrement.'})};
-$('exp').onclick=function(){claude.use('downloads').then(function(dl){if(!dl){$('emsg').textContent='Export indisponible.';return}
-var csv='prenom,nom,email,telephone,age,ville,niveau,pack,newsletter,date\n'+SG.map(function(s){var x=s.x||{};return [x.prenom,x.nom,x.email,x.tel,x.age,x.ville,x.niveau,NM[(+x.pack||1)-1],x.news?'oui':'non',new Date(s.at).toISOString()].map(function(c){c=String(c==null?'':c);if(/^[=+\-@]/.test(c)){c="'"+c}return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');
-dl.save({filename:'inscriptions-skillmirror.csv',data:csv}).catch(function(){})}).catch(function(){})};
-/* admin 2 : textes, images, apparence */
-var CON={},ORIG=null,EDIT=false,SEL='main h2,main .head small,main .head p,main .lead,main .tag,main .card h3,main .card p,main .card li,main .more,main .step h3,main .step p,main .wc h3,main .wc p,main .qa p,main .band p,main .stat span',NM=['EduPack','ProjectLab','CareerBoost','SoftSkills','JobConnect'];
 function els(){return Array.prototype.slice.call(document.querySelectorAll(SEL))}
-function saveCfg(p){CFG=Object.assign({},CFG,p);return DB.doc('site/config').set(CFG)}
-function applyTexts(){var L=els();if(!ORIG){ORIG=L.map(function(e){return e.textContent})}
-L.forEach(function(e,i){var t=CON['e'+i];e.textContent=(t!==undefined)?t:ORIG[i]})}
-function startEdit(){if(!ORIG)applyTexts();closeA();EDIT=true;els().forEach(function(e){e.contentEditable='true';e.classList.add('ed')});$('etb').hidden=false}
-function stopEdit(){EDIT=false;els().forEach(function(e){e.removeAttribute('contenteditable');e.classList.remove('ed')});$('etb').hidden=true}
-$('estart').onclick=startEdit;
-$('ecancel').onclick=function(){stopEdit();applyTexts()};
-$('esave').onclick=function(){var t={};els().forEach(function(e,i){var v=e.textContent.trim();if(v!==ORIG[i])t['e'+i]=v});
-DB.doc('site/content').set({t:t}).then(function(){CON=t;stopEdit()}).catch(function(){alert('Échec de l’enregistrement.')})};
-$('ereset').onclick=function(){if(DB&&confirm('Rétablir tous les textes d’origine ?')){DB.doc('site/content').set({t:{}}).then(function(){CON={};applyTexts();$('tmsg').textContent=' Textes rétablis.'})}};
-document.addEventListener('click',function(e){if(EDIT&&e.target.closest&&e.target.closest('.ed')&&e.target.closest('a'))e.preventDefault()},true);
+function applyTexts(){els().forEach(function(e,i){var t=CON['e'+i];if(t!==undefined&&t!==null)e.textContent=t})}
 function setImg(p,u){var cur=p.querySelector('svg,img');if(!cur)return;
 if(u){if(cur.tagName==='IMG'){if(cur.getAttribute('src')!==u)cur.src=u;return}var m=document.createElement('img');m.src=u;m.alt='';m._svg=cur;cur.replaceWith(m)}
 else if(cur.tagName==='IMG'&&cur._svg){cur.replaceWith(cur._svg)}}
-var HX=/^#[0-9a-f]{6}$/i;
+function applyCfg(){var b=$('bn');if(CFG.bannerOn&&CFG.banner){b.textContent=CFG.banner;b.hidden=false}else{b.hidden=true}
+document.querySelectorAll('.pr').forEach(function(x){x.remove()});
+document.querySelectorAll('#packs .card').forEach(function(c,i){var p=(CFG.prices||{})['p'+(i+1)];if(p){var d=document.createElement('div');d.className='pr';d.textContent=p;c.insertBefore(d,c.querySelector('.more'))}});applyExtra()}
 function applyExtra(){var c=CFG.colors||{},r=document.documentElement.style;
 if(HX.test(c.a||'')&&HX.test(c.b||'')){r.setProperty('--a',c.a);r.setProperty('--grad','linear-gradient(120deg,'+c.a+','+c.b+')')}else{r.removeProperty('--a');r.removeProperty('--grad')}
 ['choisir','methode','pourquoi','faq'].forEach(function(id){var x=$(id);if(x)x.style.display=((CFG.hide||[]).indexOf(id)>=0)?'none':''});
 var im=CFG.imgs||{};
 document.querySelectorAll('#packs .card .pic').forEach(function(p,i){setImg(p,im['p'+(i+1)])});
 document.querySelectorAll('.pk').forEach(function(p,i){setImg(p,im['p'+(i+1)])})}
-function fillForm2(){var c=CFG.colors||{};if(HX.test(c.a||''))$('ca').value=c.a;if(HX.test(c.b||''))$('cc').value=c.b;
-['choisir','methode','pourquoi','faq'].forEach(function(id){$('h_'+id).checked=((CFG.hide||[]).indexOf(id)<0)})}
-$('asave').onclick=function(){if(!DB)return;var h=[];['choisir','methode','pourquoi','faq'].forEach(function(id){if(!$('h_'+id).checked)h.push(id)});
-saveCfg({colors:{a:$('ca').value,b:$('cc').value},hide:h}).then(function(){$('amsg').textContent=' Enregistré.'}).catch(function(){$('amsg').textContent=' Échec.'})};
-$('acol0').onclick=function(){if(DB)saveCfg({colors:{}}).then(function(){fillForm2();$('amsg').textContent=' Couleurs rétablies.'})};
-NM.forEach(function(n,i){var l=document.createElement('label'),f=document.createElement('input'),b=document.createElement('button');
-l.className='fld';l.textContent=n;f.type='file';f.accept='image/*';b.className='mini';b.textContent='Retirer la photo';
-f.onchange=function(){var file=f.files[0];if(!file)return;if(file.size>8e6){$('amsg').textContent=' Image trop lourde (8 Mo max).';return}
-claude.use('assets').then(function(a){if(!a){$('amsg').textContent=' Envoi d’images indisponible.';return}
-return a.upload(file).then(function(r){var o=Object.assign({},CFG.imgs||{});o['p'+(i+1)]=r.url;return saveCfg({imgs:o})}).then(function(){$('amsg').textContent=' Photo enregistrée : '+n+'.'})}).catch(function(){$('amsg').textContent=' Échec de l’envoi.'})};
-b.onclick=function(){var o=Object.assign({},CFG.imgs||{});delete o['p'+(i+1)];if(DB)saveCfg({imgs:o})};
-l.appendChild(f);l.appendChild(b);$('imgs').appendChild(l)});
-/* admin 3 : messages, stats, maintenance, coordonnees, sauvegarde */
-var STT=[],INB=[],INBD={},ADM=false,rdy=0,u2=null;
-function ready(){if(rdy||!DB||!US)return;rdy=1;track('visit');Promise.resolve(US.canEdit()).then(function(ok){ADM=!!ok;applyMaint()}).catch(function(){})}
-function track(k){if(!DB||!US)return;US.id().then(function(id){var r=DB.doc('stats/'+id);return r.get().then(function(x){var d=x.exists?(x.data()||{}):{};d.c=d.c||{};d.c[k]=(+d.c[k]||0)+1;d.t=Date.now();return r.set(d)})}).catch(function(){})}
-document.querySelectorAll('#packs .card .more').forEach(function(a,i){a.addEventListener('click',function(){track('p'+(i+1))})});
-document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){track('p'+(+b.dataset.i+1))})});
-function applyMaint(){var m=CFG.maint||{},o=$('mt');if(m.on&&!ADM){$('mtm').textContent=m.msg||'Nous revenons très bientôt.';o.hidden=false}else{o.hidden=true}}
+function applyMaint(){var m=CFG.maint||{},o=$('mt');if(m.on){$('mtm').textContent=m.msg||'Nous revenons très bientôt.';o.hidden=false}else{o.hidden=true}}
 function applySoc(){document.querySelectorAll('.sl').forEach(function(x){x.remove()});var s=CFG.soc||{},f=document.querySelector('footer .fl');if(!f)return;
 function add(t,h){var a=document.createElement('a');a.className='sl';a.textContent=t;a.href=h;a.rel='noopener';if(/^https:/.test(h)){a.target='_blank'}f.appendChild(a)}
 if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email||''))add('E‑mail','mailto:'+s.email);
 if(/^[+0-9 ()-]{6,25}$/.test(s.phone||''))add(s.phone,'tel:'+s.phone.replace(/[^+0-9]/g,''));
 [['LinkedIn',s.li],['Facebook',s.fb],['Instagram',s.ig]].forEach(function(x){if(/^https:\/\//.test(x[1]||''))add(x[0],x[1])})}
-function fillForm3(){var m=CFG.maint||{},s=CFG.soc||{};$('mon').checked=!!m.on;$('mmsg').value=m.msg||'';$('s_email').value=s.email||'';$('s_phone').value=s.phone||'';$('s_li').value=s.li||'';$('s_fb').value=s.fb||'';$('s_ig').value=s.ig||''}
-function renderStats(){var v=0,pk=[0,0,0,0,0],i;STT.forEach(function(d){var c=(d||{}).c||{};v+=+c.visit||0;for(i=0;i<5;i++){pk[i]+=+c['p'+(i+1)]||0}});
-$('s4').textContent=v;var mx=Math.max.apply(null,pk.concat([1])),b=$('bars');b.textContent='';
-NM.forEach(function(n,k){var r=document.createElement('div'),l=document.createElement('span'),t=document.createElement('div'),f=document.createElement('i');r.className='br';l.textContent=n+' ('+pk[k]+')';t.className='tr2';f.style.width=(pk[k]/mx*100)+'%';t.appendChild(f);r.appendChild(l);r.appendChild(t);b.appendChild(r)})}
-function mut(m,f){var it=(INBD[m.u]||[]).map(function(x){return Object.assign({},x)});f(it);DB.doc('inbox/'+m.u).set({items:it}).catch(function(){})}
-function renderInbox(){var h=$('inb'),u=INB.filter(function(m){return !m.r}).length;h.textContent='';$('s5').textContent=u;$('tmsgb').textContent='Messages'+(u?' ('+u+')':'');
-if(!INB.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent='Aucun message pour le moment.';h.appendChild(p);return}
-INB.forEach(function(m){var c=document.createElement('div'),t=document.createElement('b'),b=document.createElement('p'),a=document.createElement('button'),d=document.createElement('button');
-c.className='mc'+(m.r?'':' un');t.textContent=(m.n||'Anonyme')+' · '+m.e+' · '+new Date(m.at).toLocaleString('fr-FR');b.textContent=m.m;b.style.whiteSpace='pre-wrap';
-a.className='mini';a.textContent=m.r?'Marquer comme non lu':'Marquer comme lu';a.onclick=function(){mut(m,function(it){if(it[m.i])it[m.i].r=m.r?0:1})};
-d.className='del';d.textContent='Supprimer';d.onclick=function(){if(confirm('Supprimer ce message ?'))mut(m,function(it){it.splice(m.i,1)})};
-c.appendChild(t);c.appendChild(b);c.appendChild(a);c.appendChild(document.createTextNode(' '));c.appendChild(d);h.appendChild(c)})}
-function startAdmin2(){if(u2||!DB)return;u2=1;
-DB.collection('stats').onSnapshot(function(q){STT=q.docs.map(function(d){return d.data()});renderStats()},function(){});
-DB.collection('inbox').onSnapshot(function(q){INB=[];INBD={};q.docs.forEach(function(d){var it=(d.data()||{}).items||[];INBD[d.id]=it;it.forEach(function(x,i){INB.push({u:d.id,i:i,n:String(x.n||''),e:String(x.e||''),m:String(x.m||''),at:+x.at||0,r:x.r?1:0})})});INB.sort(function(a,b){return b.at-a.at});renderInbox()},function(){})}
-$('csend').onclick=function(){var n=$('cn').value.trim(),e=$('ce').value.trim(),m=$('cm').value.trim(),o=$('cres');
-if(!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){o.textContent='Merci d’indiquer un e‑mail valide et un message.';return}
-if(!DB||!US){o.textContent='Envoi indisponible : ouvrez le site connecté à votre compte claude.ai.';return}
-US.id().then(function(id){var r=DB.doc('inbox/'+id);return r.get().then(function(x){var it=(x.exists&&(x.data()||{}).items)||[];it.push({n:n.slice(0,60),e:e.slice(0,120),m:m.slice(0,800),at:Date.now(),r:0});return r.set({items:it.slice(-20)})})}).then(function(){o.textContent='Message envoyé, merci !';$('cm').value=''}).catch(function(er){var c=String((er&&(er.code||er.message))||'');o.textContent=/invalid_argument|permission|denied/i.test(c)?'Envoi refusé : votre accès à cette page est en lecture seule. Demandez à l’administrateur de vous accorder l’accès « Contributeur ».':'Une erreur est survenue, réessayez.'})};
-$('rsave').onclick=function(){if(!DB)return;function U(id){return $(id).value.trim().slice(0,200)}
-saveCfg({maint:{on:$('mon').checked,msg:$('mmsg').value.trim().slice(0,300)},soc:{email:U('s_email'),phone:U('s_phone'),li:U('s_li'),fb:U('s_fb'),ig:U('s_ig')}}).then(function(){$('rmsg').textContent=' Enregistré.'}).catch(function(){$('rmsg').textContent=' Échec.'})};
-$('bexp').onclick=function(){if(!DB)return;Promise.all([DB.doc('site/config').get(),DB.doc('site/content').get()]).then(function(r){var o={config:r[0].exists?r[0].data():{},content:r[1].exists?r[1].data():{t:{}}};return claude.use('downloads').then(function(dl){if(dl)dl.save({filename:'sauvegarde-skillmirror.json',data:JSON.stringify(o,null,2)}).catch(function(){})})}).catch(function(){})};
-$('bimp').onchange=function(){var f=this.files[0];if(!f||!DB)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o.config!=='object'||typeof o.content!=='object')throw 0;if(!confirm('Remplacer la configuration et les textes actuels par cette sauvegarde ?'))return;
-return Promise.all([DB.doc('site/config').set(o.config||{}),DB.doc('site/content').set({t:(o.content&&o.content.t)||{}})]).then(function(){$('rmsg').textContent=' Sauvegarde restaurée.'})}).catch(function(){$('rmsg').textContent=' Fichier invalide.'})};
-$('ball').onclick=function(){if(DB&&confirm('Tout réinitialiser (textes, couleurs, photos, prix, réglages) ? Les inscriptions et les messages sont conservés.')){Promise.all([DB.doc('site/config').set({}),DB.doc('site/content').set({t:{}})]).then(function(){$('rmsg').textContent=' Site réinitialisé.'})}};
+
 /* inscription */
 function setErr(k,m){var f=$('f_'+k),e=$('er_'+k);if(f)f.classList.toggle('bad',!!m);if(e)e.textContent=m||''}
 function strength(p){var n=0;if(p.length>=8)n++;if(p.length>=12)n++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))n++;if(/\d/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;return n}
@@ -428,17 +323,7 @@ if(v.pw1.length<8||v.pw1.length>128||!/[A-Za-z]/.test(v.pw1)||!/\d/.test(v.pw1))
 if(v.pw2!==v.pw1)er.pw2='Les mots de passe ne sont pas identiques.';
 if(!$('i_cgu').checked)er.cgu='Vous devez accepter les conditions pour continuer.';
 return{v:v,er:er}}
-function b64(a){var t='';new Uint8Array(a).forEach(function(c){t+=String.fromCharCode(c)});return btoa(t)}
-function hashPw(p){if(!(window.crypto&&crypto.subtle))return Promise.reject(0);var salt=crypto.getRandomValues(new Uint8Array(16));
-return crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:150000},k,256)}).then(function(b){return{s:b64(salt),h:b64(b),i:150000}})}
 function showOk(v){$('rokn').textContent=v.prenom;$('rokp').textContent=NM[(+v.pack||1)-1];$('rf').hidden=true;$('rok').hidden=false}
-$('rf').addEventListener('submit',function(e){e.preventDefault();var r=val(),bad=null,m=$('rmsg2'),btn=$('rsub');
-['prenom','nom','email','tel','age','ville','niveau','pack','pw1','pw2','cgu'].forEach(function(k){setErr(k,r.er[k]);if(r.er[k]&&!bad)bad=k});
-if(bad){var el=$('i_'+bad);if(el)el.focus();m.textContent='Veuillez corriger les champs signalés en rouge.';return}
-m.textContent='';if($('i_site').value){showOk(r.v);return}
-if(!window.claude){m.textContent='Cette page est ouverte hors de la plateforme (aperçu). Ouvrez le lien publié de la page.';fb(r.v);return}if(!US){m.textContent='Connexion requise : connectez-vous à votre compte claude.ai pour créer votre compte.';fb(r.v);return}if(!DB){m.textContent='La base de données est indisponible pour le moment.';fb(r.v);return}
-btn.disabled=true;btn.textContent='Envoi en cours…';
-hashPw(r.v.pw1).then(function(h){return US.id().then(function(id){return DB.doc('registrations/'+id).set({prenom:r.v.prenom,nom:r.v.nom,email:r.v.email,tel:r.v.tel,age:+r.v.age,ville:r.v.ville,niveau:r.v.niveau,pack:+r.v.pack,news:$('i_news').checked,pw:h,at:Date.now()})})}).then(function(){showOk(r.v);btn.disabled=false;btn.textContent='Créer mon compte'}).catch(function(er){var c=String((er&&(er.code||er.message))||'');fb(r.v);m.textContent=/invalid_argument|permission|denied/i.test(c)?'Inscription refusée : votre accès à cette page est en lecture seule. Demandez à l’administrateur de vous accorder l’accès « Contributeur ».':'Une erreur est survenue, réessayez. (code : '+(c||'inconnu').slice(0,80)+')';btn.disabled=false;btn.textContent='Créer mon compte'})});
 $('rnew').onclick=function(){$('rf').reset();$('smi').style.width='0';$('rok').hidden=true;$('rf').hidden=false};
 document.querySelectorAll('#packs .card .more').forEach(function(a,i){a.addEventListener('click',function(){$('i_pack').value=String(i+1)})});
 $('res').querySelector('.btn').addEventListener('click',function(){var o=document.querySelector('#tabs button.on');if(o)$('i_pack').value=String(+o.dataset.i+1)});
@@ -470,87 +355,26 @@ document.querySelectorAll('[data-n]').forEach(count);
 var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';bio.unobserve(e.target)}})});
 document.querySelectorAll('.bar i').forEach(function(b){bio.observe(b)});
 </script>
+
 <script>
-/* SkillMirror AI — Supabase connection layer */
+/* SkillMirror AI — couche Supabase du site public (clé publique « anon » uniquement ; la sécurité repose sur les règles RLS) */
 (function(){
 'use strict';
 var SUPABASE_URL='https://ospwgwiukunqjdqvuovi.supabase.co';
 var SUPABASE_ANON_KEY='sb_publishable_PJKIP7tDEAVVRoo_Pslt0Q_H2B6UZqF';
-if(!window.supabase||!window.supabase.createClient){var st=document.getElementById('ast');if(st)st.textContent='Impossible de charger le service de connexion. Vérifiez votre connexion internet.';return;}
-var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-window.skillmirrorSupabase=sb;
-DB={}; US={};
 function errText(e){return (e&&e.message)||'Une erreur est survenue.';}
-function rowToReg(r){var d=r.details||{};return {prenom:d.prenom||String(r.full_name||'').split(' ')[0]||'',nom:d.nom||String(r.full_name||'').split(' ').slice(1).join(' '),email:r.email||'',tel:r.phone||'',age:d.age||'',ville:d.ville||'',niveau:d.niveau||'',pack:r.pack||1,news:!!d.news,at:r.created_at?new Date(r.created_at).getTime():Date.now()};}
-function doc(path){
- var bits=path.split('/'),kind=bits[0],id=bits.slice(1).join('/');
- return {
-  get:async function(){
-   if(kind==='site'){var key=id==='content'?'content':'config';var q=await sb.from('site_config').select('*').eq('config_key',key).maybeSingle();if(q.error)throw q.error;return {exists:!!q.data,data:function(){return q.data?(key==='content'?{t:q.data.config_value||{}}:(q.data.config_value||{})):{}}};}
-   if(kind==='registrations'){var q=await sb.from('registrations').select('*').eq('id',id).maybeSingle();if(q.error)throw q.error;return {exists:!!q.data,data:function(){return q.data?rowToReg(q.data):{}}};}
-   if(kind==='inbox'){var q=await sb.from('inbox').select('*').eq('id',id).maybeSingle();if(q.error)throw q.error;return {exists:!!q.data,data:function(){var r=q.data||{};return {items:[{n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)}]}}};}
-   return {exists:false,data:function(){return {}}};
-  },
-  set:async function(value){
-   if(kind==='site'){var key=id==='content'?'content':'config',v=key==='content'?(value.t||{}):(value||{});var q=await sb.from('site_config').upsert({config_key:key,config_value:v,updated_at:new Date().toISOString()},{onConflict:'config_key'});if(q.error)throw q.error;return;}
-   if(kind==='inbox'){var item=(value.items||[])[0];if(!item){var del=await sb.from('inbox').delete().eq('id',id);if(del.error)throw del.error;return;}var q=await sb.from('inbox').update({details:{is_read:!!item.r}}).eq('id',id);if(q.error)throw q.error;return;}
-   throw new Error('Cette opération n’est pas disponible.');
-  },
-  delete:async function(){if(kind==='registrations'){var q=await sb.from('registrations').delete().eq('id',id);if(q.error)throw q.error;return;}if(kind==='inbox'){var q=await sb.from('inbox').delete().eq('id',id);if(q.error)throw q.error;return;}}
- };
-}
-DB.doc=doc;
-DB.collection=function(name){return {onSnapshot:function(cb,fail){var cancelled=false;var run=async function(){try{var rows=[],q;
- if(name==='registrations'){q=await sb.from('registrations').select('*').order('created_at',{ascending:false});if(q.error)throw q.error;rows=q.data||[];}
- else if(name==='stats'){q=await sb.from('stats').select('*');if(q.error)throw q.error;rows=(q.data||[]).map(function(r){var c={};c[r.event_type]=1;return {id:r.id,data:function(){return {c:c}}};});}
- else if(name==='inbox'){q=await sb.from('inbox').select('*').order('created_at',{ascending:false});if(q.error)throw q.error;rows=(q.data||[]).map(function(r){return {id:r.id,data:function(){return {items:[{n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)}]}}};});}
- if(cancelled)return;
- var docs=rows.map(function(r){if(r&&typeof r.data==='function')return r;return {id:r.id,data:function(){return name==='registrations'?rowToReg(r):r;}}});
- cb({docs:docs});
- }catch(e){if(fail)fail(e);else console.error(e);}};run();return function(){cancelled=true;};}};};
-US.id=async function(){var x=await sb.auth.getUser();return x.data.user&&x.data.user.id;};
-US.canEdit=async function(){var x=await sb.auth.getUser();if(!x.data.user)return false;var q=await sb.from('admin_users').select('user_id').eq('user_id',x.data.user.id).maybeSingle();if(q.error)throw q.error;return !!q.data;};
-function say(id,msg){var e=document.getElementById(id);if(e)e.textContent=msg;}
-async function loadSite(){try{var a=await sb.from('site_config').select('*').in('config_key',['config','content']);if(a.error)throw a.error;(a.data||[]).forEach(function(r){if(r.config_key==='config'){CFG=Object.assign({banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},r.config_value||{});applyCfg();applyMaint();applySoc();}else{CON=r.config_value||{};if(!EDIT)applyTexts();}});}catch(e){console.warn('Chargement configuration:',e.message);}}
-async function adminCheck(){var status=document.getElementById('ast');try{var u=await sb.auth.getUser();if(!u.data.user){document.getElementById('alock').hidden=false;document.getElementById('adash').hidden=true;if(status)status.textContent='Connectez-vous avec votre compte administrateur.';return;}
- var ok=await US.canEdit();document.getElementById('alock').hidden=!!ok;document.getElementById('adash').hidden=!ok;if(ok){if(typeof startAdmin==='function'){unsubS=null;startAdmin();}if(typeof startAdmin2==='function'){u2=null;startAdmin2();}fillForm();fillForm2();fillForm3();renderAdmin();}else if(status)status.textContent='Ce compte n’a pas les droits administrateur.';
- }catch(e){if(status)status.textContent='Erreur de vérification : '+errText(e);}}
-async function login(){var email=(document.getElementById('adminEmail').value||'').trim(),password=document.getElementById('adminPassword').value||'';if(!email||!password){say('ast','Saisissez votre e-mail et votre mot de passe.');return;}var b=document.getElementById('adminLogin');b.disabled=true;b.textContent='Connexion…';try{var r=await sb.auth.signInWithPassword({email:email,password:password});if(r.error)throw r.error;await adminCheck();}catch(e){say('ast','Connexion impossible : '+errText(e));}finally{b.disabled=false;b.textContent='Se connecter';}}
-var loginBtn=document.getElementById('adminLogin');if(loginBtn)loginBtn.onclick=login;
-var re=document.getElementById('arecheck');if(re)re.onclick=adminCheck;
-var adm=document.getElementById('adm');if(adm)adm.onclick=function(){document.getElementById('ap').hidden=false;document.body.style.overflow='';adminCheck();};
-var close=document.getElementById('aclose');if(close)close.onclick=function(){document.getElementById('ap').hidden=true;document.body.style.overflow='';};
-// Keep existing admin interface, but connect its data operations to Supabase.
-startAdmin=function(){if(!DB)return;DB.collection('registrations').onSnapshot(function(q){SG=q.docs.map(function(d){var x=d.data()||{};return{id:d.id,email:String(x.email||''),at:+x.at||Date.now(),x:x,label:(String(x.prenom||'')+' '+String(x.nom||'')).trim()+' — '+String(x.email||'')+' · '+String(x.tel||'')+' · '+(x.age||'?')+' ans · '+String(x.niveau||'')+' · '+(NM[(+x.pack||1)-1]||'')};});renderAdmin();},function(e){console.error(e);});};
-saveCfg=function(p){CFG=Object.assign({},CFG,p);return DB.doc('site/config').set(CFG).then(function(){applyCfg();applyMaint();applySoc();});};
-function startEditSafe(){if(!ORIG)applyTexts();closeA();EDIT=true;els().forEach(function(e){e.contentEditable='true';e.classList.add('ed');});document.getElementById('etb').hidden=false;}
-// Existing text editing handlers now persist in site_config.
-var es=document.getElementById('esave');if(es)es.onclick=async function(){var t={};els().forEach(function(e,i){var v=e.textContent.trim();if(v!==ORIG[i])t['e'+i]=v;});try{await sb.from('site_config').upsert({config_key:'content',config_value:t,updated_at:new Date().toISOString()},{onConflict:'config_key'});CON=t;stopEdit();say('tmsg','Textes enregistrés.');}catch(e){alert('Échec : '+errText(e));}};
-var er=document.getElementById('ereset');if(er)er.onclick=async function(){if(confirm('Rétablir tous les textes d’origine ?')){try{await sb.from('site_config').upsert({config_key:'content',config_value:{},updated_at:new Date().toISOString()},{onConflict:'config_key'});CON={};applyTexts();say('tmsg','Textes rétablis.');}catch(e){say('tmsg',errText(e));}}};
-// Statistics are stored as individual events.
-track=function(k){sb.from('stats').insert({event_type:k,pack:/^p[1-5]$/.test(k)?k:null}).then(function(r){if(r.error)console.warn(r.error.message);});};
-ready=function(){if(rdy)return;rdy=1;track('visit');applyMaint();};
-// Messages: one row per message; details.is_read tracks the read state.
-startAdmin2=function(){if(u2)return;u2=1;Promise.all([sb.from('stats').select('*'),sb.from('inbox').select('*').order('created_at',{ascending:false})]).then(function(res){if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;STT=(res[0].data||[]).map(function(r){var c={};c[r.event_type]=1;return {c:c};});renderStats();INB=(res[1].data||[]).map(function(r){return{id:r.id,n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)};});renderInbox();}).catch(function(e){say('ast','Chargement admin : '+errText(e));});};
-mut=function(m,f){var item={n:m.n,e:m.e,m:m.m,at:m.at,r:m.r?1:0};var arr=[item];f(arr);var changed=arr[0];(async function(){if(!changed){var d=await sb.from('inbox').delete().eq('id',m.id);if(d.error)throw d.error;}else{var u=await sb.from('inbox').update({details:{is_read:!!changed.r}}).eq('id',m.id);if(u.error)throw u.error;}u2=null;startAdmin2();})().catch(function(e){say('ast',errText(e));});};
-renderInbox=function(){var h=$('inb'),unread=INB.filter(function(m){return !m.r;}).length;h.textContent='';$('s5').textContent=unread;$('tmsgb').textContent='Messages'+(unread?' ('+unread+')':'');if(!INB.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent='Aucun message pour le moment.';h.appendChild(p);return;}INB.forEach(function(m){var c=document.createElement('div'),t=document.createElement('b'),b=document.createElement('p'),a=document.createElement('button'),d=document.createElement('button');c.className='mc'+(m.r?'':' un');t.textContent=(m.n||'Anonyme')+' · '+m.e+' · '+new Date(m.at).toLocaleString('fr-FR');b.textContent=m.m;b.style.whiteSpace='pre-wrap';a.className='mini';a.textContent=m.r?'Marquer comme non lu':'Marquer comme lu';a.onclick=function(){mut(m,function(it){if(it[0])it[0].r=m.r?0:1;});};d.className='del';d.textContent='Supprimer';d.onclick=function(){if(confirm('Supprimer ce message ?'))mut(m,function(it){it.splice(0,1);});};c.appendChild(t);c.appendChild(b);c.appendChild(a);c.appendChild(document.createTextNode(' '));c.appendChild(d);h.appendChild(c);});};
-// Contact form uses public INSERT policy on inbox.
-var send=document.getElementById('csend');if(send)send.onclick=async function(){var n=$('cn').value.trim(),e=$('ce').value.trim(),m=$('cm').value.trim(),o=$('cres');if(!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){o.textContent='Merci d’indiquer un e-mail valide et un message.';return;}send.disabled=true;try{var q=await sb.from('inbox').insert({name:n.slice(0,60),email:e.slice(0,120),subject:'Contact',message:m.slice(0,800),details:{is_read:false}});if(q.error)throw q.error;o.textContent='Message envoyé, merci !';$('cm').value='';}catch(x){o.textContent='Envoi impossible : '+errText(x);}finally{send.disabled=false;}};
-// Signup: Supabase Auth handles passwords; never store a password/hash in registrations.
-var rf=document.getElementById('rf');if(rf)rf.addEventListener('submit',async function(e){e.preventDefault();e.stopImmediatePropagation();var r=val(),bad=null,m=$('rmsg2'),btn=$('rsub');['prenom','nom','email','tel','age','ville','niveau','pack','pw1','pw2','cgu'].forEach(function(k){setErr(k,r.er[k]);if(r.er[k]&&!bad)bad=k;});if(bad){var el=$('i_'+bad);if(el)el.focus();m.textContent='Veuillez corriger les champs signalés en rouge.';return;}if($('i_site').value){showOk(r.v);return;}btn.disabled=true;btn.textContent='Création du compte…';m.textContent='';try{var v=r.v;var sign=await sb.auth.signUp({email:v.email,password:v.pw1,options:{data:{full_name:v.prenom+' '+v.nom}}});if(sign.error)throw sign.error;var details={prenom:v.prenom,nom:v.nom,age:+v.age,ville:v.ville,niveau:v.niveau,news:$('i_news').checked,auth_user_id:sign.data.user?sign.data.user.id:null};var ins=await sb.from('registrations').insert({full_name:v.prenom+' '+v.nom,email:v.email,phone:v.tel,pack:+v.pack,details:details});if(ins.error)throw ins.error;showOk(v);if(!sign.data.session)m.textContent='Un e-mail de confirmation peut vous être envoyé pour activer votre compte.';}catch(x){m.textContent='Inscription impossible : '+errText(x);fb(r.v);}finally{btn.disabled=false;btn.textContent='Créer mon compte';}},true);
-// Admin CSV export.
-var exp=document.getElementById('exp');if(exp)exp.onclick=function(){var rows=[['prenom','nom','email','telephone','age','ville','niveau','pack','newsletter','date']].concat(SG.map(function(s){var x=s.x||{};return [x.prenom,x.nom,x.email,x.tel,x.age,x.ville,x.niveau,NM[(+x.pack||1)-1],x.news?'oui':'non',new Date(s.at).toISOString()];}));var csv=rows.map(function(row){return row.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');var url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));var a=document.createElement('a');a.href=url;a.download='inscriptions-skillmirror.csv';a.click();URL.revokeObjectURL(url);};
-// Backup/restore and reset operate on the two site_config records.
-var be=document.getElementById('bexp');if(be)be.onclick=async function(){try{var q=await sb.from('site_config').select('*').in('config_key',['config','content']);if(q.error)throw q.error;var o={};(q.data||[]).forEach(function(r){o[r.config_key]=r.config_value;});var a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({config:o.config||{},content:{t:o.content||{}}},null,2)],{type:'application/json'}));a.href=u;a.download='sauvegarde-skillmirror.json';a.click();URL.revokeObjectURL(u);}catch(e){say('rmsg',errText(e));}};
-var bi=document.getElementById('bimp');if(bi)bi.onchange=function(){var f=this.files[0];if(!f)return;f.text().then(async function(t){var o=JSON.parse(t);if(!o||typeof o.config!=='object'||typeof o.content!=='object')throw new Error('Fichier invalide');if(!confirm('Remplacer la configuration et les textes actuels par cette sauvegarde ?'))return;var a=await sb.from('site_config').upsert([{config_key:'config',config_value:o.config||{},updated_at:new Date().toISOString()},{config_key:'content',config_value:(o.content&&o.content.t)||{},updated_at:new Date().toISOString()}],{onConflict:'config_key'});if(a.error)throw a.error;await loadSite();say('rmsg','Sauvegarde restaurée.');}).catch(function(e){say('rmsg','Fichier invalide : '+errText(e));});};
-var ball=document.getElementById('ball');if(ball)ball.onclick=async function(){if(confirm('Tout réinitialiser (textes, couleurs, photos, prix, réglages) ? Les inscriptions et les messages sont conservés.')){var q=await sb.from('site_config').upsert([{config_key:'config',config_value:{},updated_at:new Date().toISOString()},{config_key:'content',config_value:{},updated_at:new Date().toISOString()}],{onConflict:'config_key'});if(q.error)say('rmsg',errText(q.error));else{await loadSite();say('rmsg','Site réinitialisé.');}}};
-// Admin settings handlers persist with Supabase through saveCfg override.
-var cs=document.getElementById('csave');if(cs){/* original handler calls the overridden saveCfg */}
-var imageInputs=document.querySelectorAll('#imgs input[type=file]');imageInputs.forEach(function(f,i){f.onchange=async function(){var file=f.files&&f.files[0];if(!file)return;if(file.size>8e6){say('amsg','Image trop lourde (8 Mo max).');return;}try{var path='pack-'+(i+1)+'-'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');var up=await sb.storage.from('site-images').upload(path,file,{upsert:true});if(up.error)throw up.error;var pub=sb.storage.from('site-images').getPublicUrl(path);var imgs=Object.assign({},CFG.imgs||{});imgs['p'+(i+1)]=pub.data.publicUrl;await saveCfg({imgs:imgs});say('amsg','Photo enregistrée : '+NM[i]+'.');}catch(e){say('amsg','Envoi photo impossible : '+errText(e)+' (vérifiez le bucket site-images).');}};});
-var as=document.getElementById('asave');if(as){/* original handler calls the overridden saveCfg */}
-var rs=document.getElementById('rsave');if(rs){/* original handler calls the overridden saveCfg */}
-sb.auth.onAuthStateChange(function(){adminCheck();});
-loadSite().then(function(){ready();});
+if(!window.supabase||!window.supabase.createClient){console.warn('Supabase indisponible');return;}
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+var inPreview=(window.name==='sm-admin-preview'); // aperçu intégré à admin.html : pas de statistiques
+function track(k){if(inPreview)return;sb.from('stats').insert({event_type:k,pack:/^p[1-5]$/.test(k)?k:null}).then(function(r){if(r.error)console.warn(r.error.message);});}
+document.querySelectorAll('#packs .card .more').forEach(function(a,i){a.addEventListener('click',function(){track('p'+(i+1))})});
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){track('p'+(+b.dataset.i+1))})});
+async function loadSite(){try{var a=await sb.from('site_config').select('*').in('config_key',['config','content']);if(a.error)throw a.error;(a.data||[]).forEach(function(r){if(r.config_key==='config'){CFG=Object.assign({banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},r.config_value||{});applyCfg();applyMaint();applySoc();}else{CON=r.config_value||{};applyTexts();}});}catch(e){console.warn('Chargement configuration:',e.message);}}
+// Formulaire de contact (politique INSERT publique sur inbox)
+var send=$('csend');if(send)send.onclick=async function(){var n=$('cn').value.trim(),e=$('ce').value.trim(),m=$('cm').value.trim(),o=$('cres');if(!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){o.textContent='Merci d’indiquer un e-mail valide et un message.';return;}send.disabled=true;try{var q=await sb.from('inbox').insert({name:n.slice(0,60),email:e.slice(0,120),subject:'Contact',message:m.slice(0,800),details:{is_read:false}});if(q.error)throw q.error;o.textContent='Message envoyé, merci !';$('cm').value='';}catch(x){o.textContent='Envoi impossible : '+errText(x);}finally{send.disabled=false;}};
+// Inscription : Supabase Auth gère le mot de passe ; jamais de mot de passe dans « registrations ».
+var rf=$('rf');if(rf)rf.addEventListener('submit',async function(e){e.preventDefault();var r=val(),bad=null,m=$('rmsg2'),btn=$('rsub');['prenom','nom','email','tel','age','ville','niveau','pack','pw1','pw2','cgu'].forEach(function(k){setErr(k,r.er[k]);if(r.er[k]&&!bad)bad=k;});if(bad){var el=$('i_'+bad);if(el)el.focus();m.textContent='Veuillez corriger les champs signalés en rouge.';return;}if($('i_site').value){showOk(r.v);return;}btn.disabled=true;btn.textContent='Création du compte…';m.textContent='';try{var v=r.v;var sign=await sb.auth.signUp({email:v.email,password:v.pw1,options:{data:{full_name:v.prenom+' '+v.nom}}});if(sign.error)throw sign.error;var details={prenom:v.prenom,nom:v.nom,age:+v.age,ville:v.ville,niveau:v.niveau,news:$('i_news').checked,auth_user_id:sign.data.user?sign.data.user.id:null};var ins=await sb.from('registrations').insert({full_name:v.prenom+' '+v.nom,email:v.email,phone:v.tel,pack:+v.pack,details:details});if(ins.error)throw ins.error;showOk(v);if(!sign.data.session)m.textContent='Un e-mail de confirmation peut vous être envoyé pour activer votre compte.';}catch(x){m.textContent='Inscription impossible : '+errText(x);fb(r.v);}finally{btn.disabled=false;btn.textContent='Créer mon compte';}});
+loadSite().then(function(){track('visit');document.documentElement.setAttribute('data-ready','1');});
 })();
 </script>
 
