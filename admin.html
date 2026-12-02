@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration — SkillMirror AI</title>
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<meta name="theme-color" content="#f6f0e6">
+<style>
+:root{--bg:#fbf8f2;--surface:#fff;--text:#111;--muted:#55514a;--line:#ece4d4;--a:#111;--b:#e6dccb;--c:#111;--grad:linear-gradient(120deg,#eadfcb,#dccfb6);--glow:rgba(0,0,0,.08);--shadow:0 10px 30px rgba(0,0,0,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fbf8f2}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--surface:#1a1a1a;--text:#f4efe6;--muted:#b8b0a2;--line:#333;--a:#f4efe6;--b:#3a3a3a;--c:#f4efe6;--grad:linear-gradient(120deg,#f4efe6,#e6dccb);--glow:rgba(244,239,230,.12);--shadow:0 10px 30px rgba(0,0,0,.5)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+@keyframes fd{from{opacity:0;transform:translateY(-8px)}}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1000px;margin:0 auto;padding:0 22px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}.logo img{width:32px;height:32px;display:block}.logo small{font-weight:600;color:var(--muted);font-size:.85rem}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button,.tools a{border:1px solid var(--line);background:none;color:var(--text);border-radius:10px;height:40px;padding:0 14px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center}
+.tools button:hover,.tools a:hover{border-color:var(--a)}
+.shell{max-width:1000px;margin:0 auto;padding:28px 22px 80px}
+.card2{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:.97rem;font-family:inherit;transition:transform .2s}
+.btn.pri{background:var(--grad);color:#111;border-color:#111}
+.btn.sec{border-color:var(--line);background:var(--surface);color:var(--text)}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+[hidden]{display:none!important}
+.apc{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;width:min(960px,100%);max-height:100%;overflow:auto;padding:28px;box-shadow:var(--shadow)}
+.aph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.aph h2{margin:0;font-size:1.5rem}
+.aph button{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:1.2rem;cursor:pointer}
+.alk{text-align:center;padding:30px 10px}.alk h3{margin:0 0 8px;font-size:1.3rem}.alk p{color:var(--muted);max-width:480px;margin:0 auto 16px}
+.atabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.atabs button{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-weight:600;cursor:pointer}.atabs button.on{background:var(--grad);color:#111;border-color:transparent}
+.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.astats div{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}.astats b{display:block;font-size:2rem;color:var(--a)}.astats span{color:var(--muted);font-size:.9rem}
+.tp[hidden]{display:none}.tp{animation:fd .35s}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.del{background:none;border:1px solid var(--line);color:#111;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.fld{display:block;margin-bottom:14px;font-weight:600;font-size:.93rem}.fld input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+#cmsg,#emsg{margin-left:12px;color:var(--muted);font-size:.9rem}
+.fld input[type=color]{display:block;margin-top:6px;width:80px;height:42px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}.fld input[type=file]{display:block;margin-top:6px;font-size:.82rem;max-width:100%}
+.mini{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 9px;cursor:pointer;font:inherit;font-size:.8rem;margin-top:6px}
+.mc{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);margin-bottom:12px}.mc.un{border-color:var(--a)}.mc p{margin:8px 0 10px;color:var(--muted)}
+.br{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin-bottom:8px;font-size:.9rem}.tr2{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.tr2 i{display:block;height:100%;background:var(--grad);transition:width .8s}
+#cmsg,#emsg,#amsg,#tmsg,#rmsg{margin-left:12px;color:var(--muted);font-size:.9rem}
+.apc{}
+.del{color:var(--text)}
+.inp{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+#ast{min-height:1.6em}
+/* éditeur de textes */
+.edv{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}
+.edv iframe{flex:1;width:100%;border:0;background:#fff}
+.edb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:10px 16px;border-bottom:1px solid var(--a);background:var(--surface);font-size:.9rem}
+.edb .btn{padding:8px 16px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<a class="logo" href="/admin.html"><img src="/mark.svg" width="32" height="32" alt=""><span>SkillMirror AI <small>· Administration</small></span></a>
+<div class="tools"><a href="/" target="_blank" rel="noopener">Voir le site</a><button id="theme" aria-label="Changer de thème">🌙</button><button id="logout" hidden>Déconnexion</button></div>
+</div></div>
+<div class="shell"><div class="card2">
+<div class="aph"><h2>Espace administrateur</h2></div>
+<div id="alock" class="alk"><h3>Connexion administrateur</h3><p>Cet espace est réservé au propriétaire du site. Connectez-vous avec votre adresse e-mail et votre mot de passe administrateur.</p>
+<form id="lform"><label class="fld" style="max-width:420px;margin:14px auto;text-align:left">E-mail<input id="adminEmail" class="inp" type="email" autocomplete="username" placeholder="votre@email.com" required></label>
+<label class="fld" style="max-width:420px;margin:14px auto;text-align:left">Mot de passe<input id="adminPassword" class="inp" type="password" autocomplete="current-password" placeholder="Mot de passe" required></label>
+<p id="ast">Connectez-vous pour accéder à l’administration.</p>
+<button class="btn pri" id="adminLogin" type="submit">Se connecter</button></form></div>
+<div id='adash' hidden>
+<div class='atabs' id='atabs'><button class='on' data-t='0'>Aperçu</button><button data-t='1'>Inscriptions</button><button data-t='2'>Bannière et prix</button><button data-t='3'>Apparence</button><button data-t='4'>Textes</button><button data-t='5' id='tmsgb'>Messages</button><button data-t='6'>Réglages</button></div>
+<div class='tp' id='t0'><div class='astats'><div><b id='s1'>0</b><span>inscriptions au total</span></div><div><b id='s2'>0</b><span>inscriptions sur 7 jours</span></div><div><b id='s3'>0</b><span>packs avec un prix affiché</span></div><div><b id='s4'>0</b><span>visites enregistrées</span></div><div><b id='s5'>0</b><span>messages non lus</span></div></div><h3 style='margin:22px 0 10px;font-size:1.05rem'>Intérêt par pack</h3><div id='bars'></div></div>
+<div class='tp' id='t1' hidden><p style='margin-top:0'><button class='btn sec' id='exp'>Exporter en CSV</button><span id='emsg'></span></p><div class='tw'><table><thead><tr><th>Inscrit(e)</th><th>Date</th><th></th></tr></thead><tbody id='sgl'></tbody></table></div></div>
+<div class='tp' id='t2' hidden><label class='fld'>Bannière d’annonce<input type='text' id='cb' maxlength='160' placeholder='Ex : Ouverture de la plateforme bientôt !'></label><label class='fld'><input type='checkbox' id='cbo'> Afficher la bannière en haut du site</label>
+<div class='pg'><label class='fld'>Prix EduPack<input type='text' id='pr1' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix ProjectLab<input type='text' id='pr2' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix CareerBoost<input type='text' id='pr3' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix SoftSkills<input type='text' id='pr4' maxlength='30' placeholder='à définir'></label><label class='fld'>Prix JobConnect<input type='text' id='pr5' maxlength='30' placeholder='à définir'></label></div>
+<button class='btn pri' id='csave'>Enregistrer</button><span id='cmsg'></span></div>
+<div class='tp' id='t3' hidden><div class='pg'><label class='fld'>Couleur principale<input type='color' id='ca' value='#1d4ed8'></label><label class='fld'>Couleur secondaire<input type='color' id='cc' value='#0e8fb0'></label></div>
+<p class='fld' style='margin-bottom:8px'>Sections affichées sur le site</p><div class='pg'><label class='fld'><input type='checkbox' id='h_choisir'> Trouver mon pack</label><label class='fld'><input type='checkbox' id='h_methode'> Comment ça marche</label><label class='fld'><input type='checkbox' id='h_pourquoi'> Pourquoi SkillMirror AI</label><label class='fld'><input type='checkbox' id='h_faq'> FAQ</label></div>
+<button class='btn pri' id='asave'>Enregistrer l’apparence</button> <button class='btn sec' id='acol0'>Couleurs par défaut</button><span id='amsg'></span>
+<p class='fld' style='margin:22px 0 8px'>Photos des packs (remplacent les illustrations)</p><div class='pg' id='imgs'></div></div>
+<div class='tp' id='t4' hidden><p style='margin-top:0;color:var(--muted)'>Cliquez sur « Modifier les textes », puis cliquez directement sur n’importe quel texte du site (titres, descriptions, listes, FAQ, boutons…) pour le réécrire. Enregistrez en bas de l’écran quand vous avez terminé.</p><button class='btn pri' id='estart'>Modifier les textes du site</button> <button class='btn sec' id='ereset'>Rétablir tous les textes d’origine</button><span id='tmsg'></span></div>
+<div class='tp' id='t5' hidden><div id='inb'></div></div>
+<div class='tp' id='t6' hidden><label class='fld'><input type='checkbox' id='mon'> Activer le mode maintenance (les visiteurs voient un message à la place du site)</label><label class='fld'>Message de maintenance<input type='text' id='mmsg' maxlength='300' placeholder='Nous revenons très bientôt.'></label>
+<p class='fld' style='margin:18px 0 8px'>Coordonnées affichées dans le pied de page</p><div class='pg'><label class='fld'>E‑mail<input type='text' id='s_email' maxlength='120'></label><label class='fld'>Téléphone<input type='text' id='s_phone' maxlength='25'></label><label class='fld'>LinkedIn (https://…)<input type='text' id='s_li' maxlength='200'></label><label class='fld'>Facebook (https://…)<input type='text' id='s_fb' maxlength='200'></label><label class='fld'>Instagram (https://…)<input type='text' id='s_ig' maxlength='200'></label></div>
+<button class='btn pri' id='rsave'>Enregistrer les réglages</button><span id='rmsg'></span>
+<p class='fld' style='margin:24px 0 8px'>Sauvegarde</p><button class='btn sec' id='bexp'>Exporter la configuration</button> <label class='btn sec' style='cursor:pointer'>Importer une sauvegarde<input type='file' id='bimp' accept='.json,application/json' hidden></label> <button class='btn sec' id='ball'>Tout réinitialiser</button></div>
+</div>
+</div></div>
+<div class="edv" id="edv" hidden><div class="edb"><span>Mode édition : cliquez sur un texte pour le modifier</span><button class="btn pri" id="esave">Enregistrer</button><button class="btn sec" id="ecancel">Annuler</button><span id="emsg2"></span></div><iframe id="edf" name="sm-admin-preview" title="Aperçu du site"></iframe></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+var SUPABASE_URL='https://ospwgwiukunqjdqvuovi.supabase.co';
+var SUPABASE_ANON_KEY='sb_publishable_PJKIP7tDEAVVRoo_Pslt0Q_H2B6UZqF';
+var NM=['EduPack','ProjectLab','CareerBoost','SoftSkills','JobConnect'],HX=/^#[0-9a-f]{6}$/i,
+SEL='main h2,main .head small,main .head p,main .lead,main .tag,main .card h3,main .card p,main .card li,main .more,main .step h3,main .step p,main .wc h3,main .wc p,main .qa p,main .band p,main .stat span';
+function $(i){return document.getElementById(i)}
+function say(id,msg){var e=$(id);if(e)e.textContent=msg}
+function errText(e){return (e&&e.message)||'Une erreur est survenue.'}
+/* thème */
+var rt=document.documentElement,th=$('theme');
+function setT(t){rt.setAttribute('data-theme',t);th.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('sm-theme',t)}catch(e){}}
+var st0;try{st0=localStorage.getItem('sm-theme')}catch(e){}
+setT(st0==='dark'?'dark':'light');
+th.onclick=function(){setT(rt.getAttribute('data-theme')==='dark'?'light':'dark')};
+if(!window.supabase||!window.supabase.createClient){say('ast','Impossible de charger le service de connexion. Vérifiez votre connexion internet.');$('adminLogin').disabled=true;return}
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+var CFG={banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},SG=[],STT=[],INB=[],ORIG=null,started=false;
+/* ---- accès ---- */
+async function isAdmin(){var x=await sb.auth.getUser();if(!x.data.user)return false;var q=await sb.from('admin_users').select('user_id').eq('user_id',x.data.user.id).maybeSingle();if(q.error)throw q.error;return !!q.data}
+async function adminCheck(){try{var u=await sb.auth.getUser();
+if(!u.data.user){show(false);say('ast','Connectez-vous avec votre compte administrateur.');return}
+var ok=await isAdmin();show(ok);if(ok){startAll()}else{say('ast','Ce compte n’a pas les droits administrateur.');$('logout').hidden=false}}
+catch(e){say('ast','Erreur de vérification : '+errText(e))}}
+function show(ok){$('alock').hidden=ok;$('adash').hidden=!ok;$('logout').hidden=!ok}
+$('lform').addEventListener('submit',async function(e){e.preventDefault();var email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+if(!email||!password){say('ast','Saisissez votre e-mail et votre mot de passe.');return}
+var b=$('adminLogin');b.disabled=true;b.textContent='Connexion…';
+try{var r=await sb.auth.signInWithPassword({email:email,password:password});if(r.error)throw r.error;$('adminPassword').value='';await adminCheck()}
+catch(x){say('ast','Connexion impossible : '+errText(x))}finally{b.disabled=false;b.textContent='Se connecter'}});
+$('logout').onclick=async function(){await sb.auth.signOut();started=false;show(false);say('ast','Vous êtes déconnecté.')};
+/* ---- données ---- */
+async function loadCfg(){var a=await sb.from('site_config').select('*').in('config_key',['config','content']);if(a.error)throw a.error;
+var o={config:{},content:{}};(a.data||[]).forEach(function(r){o[r.config_key]=r.config_value||{}});
+CFG=Object.assign({banner:'',bannerOn:false,prices:{},colors:{},imgs:{},hide:[]},o.config);return o}
+async function saveCfg(p){CFG=Object.assign({},CFG,p);var q=await sb.from('site_config').upsert({config_key:'config',config_value:CFG,updated_at:new Date().toISOString()},{onConflict:'config_key'});if(q.error)throw q.error}
+function rowToReg(r){var d=r.details||{};return {prenom:d.prenom||String(r.full_name||'').split(' ')[0]||'',nom:d.nom||String(r.full_name||'').split(' ').slice(1).join(' '),email:r.email||'',tel:r.phone||'',age:d.age||'',ville:d.ville||'',niveau:d.niveau||'',pack:r.pack||1,news:!!d.news,at:r.created_at?new Date(r.created_at).getTime():Date.now()}}
+async function loadRegs(){var q=await sb.from('registrations').select('*').order('created_at',{ascending:false});if(q.error)throw q.error;
+SG=(q.data||[]).map(function(r){var x=rowToReg(r);return{id:r.id,at:x.at,x:x,label:(x.prenom+' '+x.nom).trim()+' — '+x.email+' · '+x.tel+' · '+(x.age||'?')+' ans · '+x.niveau+' · '+(NM[(+x.pack||1)-1]||'')}});renderRegs()}
+async function loadStatsInbox(){var res=await Promise.all([sb.from('stats').select('*'),sb.from('inbox').select('*').order('created_at',{ascending:false})]);
+if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;
+STT=(res[0].data||[]).map(function(r){var c={};c[r.event_type]=1;return{c:c}});
+INB=(res[1].data||[]).map(function(r){return{id:r.id,n:r.name||'',e:r.email||'',m:r.message||'',at:r.created_at?new Date(r.created_at).getTime():Date.now(),r:!!((r.details||{}).is_read)}});renderStats();renderInbox()}
+async function startAll(){if(started)return;started=true;
+try{await loadCfg();fillForm();await Promise.all([loadRegs(),loadStatsInbox()]);renderOverview()}catch(e){started=false;say('ast','Chargement admin : '+errText(e))}}
+/* ---- rendus ---- */
+function renderOverview(){var pc=0,k;for(k in (CFG.prices||{})){if(CFG.prices[k])pc++}$('s3').textContent=pc}
+function renderRegs(){var n=SG.length,w=SG.filter(function(s){return Date.now()-s.at<6048e5}).length;$('s1').textContent=n;$('s2').textContent=w;
+var t=$('sgl');t.textContent='';
+if(!n){var r=document.createElement('tr'),c=document.createElement('td');c.colSpan=3;c.textContent='Aucune inscription pour le moment.';r.appendChild(c);t.appendChild(r);return}
+SG.forEach(function(s){var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td'),x=document.createElement('button');
+a.textContent=s.label||s.x.email;b.textContent=new Date(s.at).toLocaleString('fr-FR');x.textContent='Supprimer';x.className='del';
+x.onclick=async function(){if(!confirm('Supprimer cette inscription ?'))return;var q=await sb.from('registrations').delete().eq('id',s.id);if(q.error){say('emsg',' '+errText(q.error));return}loadRegs()};
+c.appendChild(x);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);t.appendChild(tr)})}
+function renderStats(){var v=0,pk=[0,0,0,0,0],i;STT.forEach(function(d){var c=(d||{}).c||{};v+=+c.visit||0;for(i=0;i<5;i++){pk[i]+=+c['p'+(i+1)]||0}});
+$('s4').textContent=v;var mx=Math.max.apply(null,pk.concat([1])),b=$('bars');b.textContent='';
+NM.forEach(function(n,k){var r=document.createElement('div'),l=document.createElement('span'),t=document.createElement('div'),f=document.createElement('i');r.className='br';l.textContent=n+' ('+pk[k]+')';t.className='tr2';f.style.width=(pk[k]/mx*100)+'%';t.appendChild(f);r.appendChild(l);r.appendChild(t);b.appendChild(r)})}
+async function mut(m,del){try{var q=del?await sb.from('inbox').delete().eq('id',m.id):await sb.from('inbox').update({details:{is_read:!m.r}}).eq('id',m.id);if(q.error)throw q.error;await loadStatsInbox()}catch(e){say('ast',errText(e))}}
+function renderInbox(){var h=$('inb'),u=INB.filter(function(m){return !m.r}).length;h.textContent='';$('s5').textContent=u;$('tmsgb').textContent='Messages'+(u?' ('+u+')':'');
+if(!INB.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent='Aucun message pour le moment.';h.appendChild(p);return}
+INB.forEach(function(m){var c=document.createElement('div'),t=document.createElement('b'),b=document.createElement('p'),a=document.createElement('button'),d=document.createElement('button');
+c.className='mc'+(m.r?'':' un');t.textContent=(m.n||'Anonyme')+' · '+m.e+' · '+new Date(m.at).toLocaleString('fr-FR');b.textContent=m.m;b.style.whiteSpace='pre-wrap';
+a.className='mini';a.textContent=m.r?'Marquer comme non lu':'Marquer comme lu';a.onclick=function(){mut(m,false)};
+d.className='del';d.textContent='Supprimer';d.onclick=function(){if(confirm('Supprimer ce message ?'))mut(m,true)};
+c.appendChild(t);c.appendChild(b);c.appendChild(a);c.appendChild(document.createTextNode(' '));c.appendChild(d);h.appendChild(c)})}
+/* ---- onglets ---- */
+document.querySelectorAll('#atabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#atabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');for(var i=0;i<7;i++){$('t'+i).hidden=(i!==+b.dataset.t)}}});
+/* ---- formulaires ---- */
+function fillForm(){var c=CFG.colors||{},m=CFG.maint||{},s=CFG.soc||{};
+$('cb').value=CFG.banner||'';$('cbo').checked=!!CFG.bannerOn;for(var i=1;i<=5;i++){$('pr'+i).value=(CFG.prices||{})['p'+i]||''}
+if(HX.test(c.a||''))$('ca').value=c.a;if(HX.test(c.b||''))$('cc').value=c.b;
+['choisir','methode','pourquoi','faq'].forEach(function(id){$('h_'+id).checked=((CFG.hide||[]).indexOf(id)<0)});
+$('mon').checked=!!m.on;$('mmsg').value=m.msg||'';$('s_email').value=s.email||'';$('s_phone').value=s.phone||'';$('s_li').value=s.li||'';$('s_fb').value=s.fb||'';$('s_ig').value=s.ig||''}
+$('csave').onclick=async function(){var pr={};for(var i=1;i<=5;i++){pr['p'+i]=$('pr'+i).value.trim().slice(0,30)}
+try{await saveCfg({banner:$('cb').value.trim().slice(0,160),bannerOn:$('cbo').checked,prices:pr});say('cmsg','Enregistré.');renderOverview()}catch(e){say('cmsg','Échec de l’enregistrement : '+errText(e))}};
+$('asave').onclick=async function(){var h=[];['choisir','methode','pourquoi','faq'].forEach(function(id){if(!$('h_'+id).checked)h.push(id)});
+try{await saveCfg({colors:{a:$('ca').value,b:$('cc').value},hide:h});say('amsg',' Enregistré.')}catch(e){say('amsg',' Échec : '+errText(e))}};
+$('acol0').onclick=async function(){try{await saveCfg({colors:{}});fillForm();say('amsg',' Couleurs rétablies.')}catch(e){say('amsg',' Échec : '+errText(e))}};
+NM.forEach(function(n,i){var l=document.createElement('label'),f=document.createElement('input'),b=document.createElement('button');
+l.className='fld';l.textContent=n;f.type='file';f.accept='image/*';b.className='mini';b.type='button';b.textContent='Retirer la photo';
+f.onchange=async function(){var file=f.files&&f.files[0];if(!file)return;if(file.size>8e6){say('amsg',' Image trop lourde (8 Mo max).');return}
+try{var path='pack-'+(i+1)+'-'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');var up=await sb.storage.from('site-images').upload(path,file,{upsert:true});if(up.error)throw up.error;var pub=sb.storage.from('site-images').getPublicUrl(path);var imgs=Object.assign({},CFG.imgs||{});imgs['p'+(i+1)]=pub.data.publicUrl;await saveCfg({imgs:imgs});say('amsg',' Photo enregistrée : '+n+'.')}catch(e){say('amsg',' Envoi photo impossible : '+errText(e)+' (vérifiez le bucket site-images).')}};
+b.onclick=async function(){var o=Object.assign({},CFG.imgs||{});delete o['p'+(i+1)];try{await saveCfg({imgs:o});say('amsg',' Photo retirée : '+n+'.')}catch(e){say('amsg',' Échec : '+errText(e))}};
+l.appendChild(f);l.appendChild(b);$('imgs').appendChild(l)});
+$('rsave').onclick=async function(){function U(id){return $(id).value.trim().slice(0,200)}
+try{await saveCfg({maint:{on:$('mon').checked,msg:$('mmsg').value.trim().slice(0,300)},soc:{email:U('s_email'),phone:U('s_phone'),li:U('s_li'),fb:U('s_fb'),ig:U('s_ig')}});say('rmsg',' Enregistré.')}catch(e){say('rmsg',' Échec : '+errText(e))}};
+function dl(name,type,data){var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('exp').onclick=function(){function cell(v){var c=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}
+var rows=[['prenom','nom','email','telephone','age','ville','niveau','pack','newsletter','date']].concat(SG.map(function(s){var x=s.x||{};return [x.prenom,x.nom,x.email,x.tel,x.age,x.ville,x.niveau,NM[(+x.pack||1)-1],x.news?'oui':'non',new Date(s.at).toISOString()]}));
+dl('inscriptions-skillmirror.csv','text/csv;charset=utf-8','﻿'+rows.map(function(r){return r.map(cell).join(',')}).join('\n'))};
+$('bexp').onclick=async function(){try{var o=await loadCfg();dl('sauvegarde-skillmirror.json','application/json',JSON.stringify({config:o.config||{},content:{t:o.content||{}}},null,2))}catch(e){say('rmsg',' '+errText(e))}};
+$('bimp').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(async function(t){var o=JSON.parse(t);if(!o||typeof o.config!=='object'||typeof o.content!=='object')throw new Error('Fichier invalide');if(!confirm('Remplacer la configuration et les textes actuels par cette sauvegarde ?'))return;
+var now=new Date().toISOString(),a=await sb.from('site_config').upsert([{config_key:'config',config_value:o.config||{},updated_at:now},{config_key:'content',config_value:(o.content&&o.content.t)||{},updated_at:now}],{onConflict:'config_key'});if(a.error)throw a.error;await loadCfg();fillForm();say('rmsg',' Sauvegarde restaurée.')}).catch(function(e){say('rmsg',' Fichier invalide : '+errText(e))})};
+$('ball').onclick=async function(){if(!confirm('Tout réinitialiser (textes, couleurs, photos, prix, réglages) ? Les inscriptions et les messages sont conservés.'))return;var now=new Date().toISOString(),q=await sb.from('site_config').upsert([{config_key:'config',config_value:{},updated_at:now},{config_key:'content',config_value:{},updated_at:now}],{onConflict:'config_key'});if(q.error){say('rmsg',' '+errText(q.error))}else{await loadCfg();fillForm();say('rmsg',' Site réinitialisé.')}};
+/* ---- éditeur de textes : le site public est ouvert dans un cadre, aucun code d'édition n'est présent dans index.html ---- */
+var edDoc=null;
+function edEls(){return Array.prototype.slice.call(edDoc.querySelectorAll(SEL))}
+function edStop(){if(edDoc){edEls().forEach(function(e){e.removeAttribute('contenteditable');e.classList.remove('ed')})}edDoc=null;$('edf').src='about:blank';$('edv').hidden=true;document.body.style.overflow=''}
+$('estart').onclick=async function(){say('tmsg',' Chargement du site…');
+try{var r=await fetch('/index.html',{cache:'no-store'});if(!r.ok)throw new Error('index.html introuvable');var d=new DOMParser().parseFromString(await r.text(),'text/html');
+ORIG=Array.prototype.map.call(d.querySelectorAll(SEL),function(e){return e.textContent.trim()});
+$('emsg2').textContent='';$('edv').hidden=false;document.body.style.overflow='hidden';var f=$('edf');f.onload=null;
+f.onload=function(){if(f.src==='about:blank'||!f.contentWindow)return;var n=0,iv=setInterval(function(){n++;var doc;try{doc=f.contentDocument}catch(e){doc=null}
+if(!doc||!doc.documentElement)return;if(doc.documentElement.getAttribute('data-ready')==='1'||n>40){clearInterval(iv);edBegin(doc)}},200)};
+f.src='/index.html';say('tmsg','')}catch(e){say('tmsg',' Échec : '+errText(e))}};
+function edBegin(doc){edDoc=doc;var L=edEls();if(L.length!==ORIG.length){alert('Le site ne correspond plus à la structure attendue ('+L.length+' / '+ORIG.length+' blocs). Édition annulée.');edStop();return}
+var mt=doc.getElementById('mt');if(mt)mt.hidden=true;
+var s=doc.createElement('style');s.textContent='.ed{outline:2px dashed var(--a);outline-offset:3px;cursor:text}.ed:focus{outline-style:solid;background:color-mix(in srgb,var(--a) 8%,transparent)}#mt{display:none!important}';doc.head.appendChild(s);
+L.forEach(function(e){e.contentEditable='true';e.classList.add('ed')});
+doc.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))e.preventDefault()},true);
+doc.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ed')){e.preventDefault()}},true)}
+$('ecancel').onclick=edStop;
+$('esave').onclick=async function(){if(!edDoc)return;var t={};edEls().forEach(function(e,i){var v=e.textContent.trim();if(v!==ORIG[i])t['e'+i]=v});
+try{var q=await sb.from('site_config').upsert({config_key:'content',config_value:t,updated_at:new Date().toISOString()},{onConflict:'config_key'});if(q.error)throw q.error;edStop();say('tmsg',' Textes enregistrés.')}catch(e){$('emsg2').textContent='Échec : '+errText(e)}};
+$('ereset').onclick=async function(){if(!confirm('Rétablir tous les textes d’origine ?'))return;try{var q=await sb.from('site_config').upsert({config_key:'content',config_value:{},updated_at:new Date().toISOString()},{onConflict:'config_key'});if(q.error)throw q.error;say('tmsg',' Textes rétablis.')}catch(e){say('tmsg',' '+errText(e))}};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('edv').hidden)edStop()});
+sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){started=false;show(false)}});
+adminCheck();
+})();
+</script>
+</body>
+</html>
