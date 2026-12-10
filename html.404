@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable - SkillMirror AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 80px 20px;
+      background: #f5f5f5;
+      color: #333;
+    }
+    h1 { font-size: 60px; }
+    a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #6c63ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <h2>Page introuvable</h2>
+  <p>La page demandée n'existe pas.</p>
+  <a href="/">Accueil</a>
+</body>
+</html>
